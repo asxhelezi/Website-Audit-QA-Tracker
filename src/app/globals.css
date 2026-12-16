@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Design tokens — Division5 brand palette. Change colours here to restyle the whole app.
+   Source: division5-color-palette.md. Electric cyan (#00E5FA) fails WCAG AA as text/icon
+   colour on white (contrast ~1.5:1), so --color-accent uses a darker, same-hue teal for
+   links/focus rings on light surfaces; full-brightness cyan is reserved for button fills
+   and highlights on the dark navy surfaces, where it has excellent contrast. */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-ink: #051c29;        /* deep navy: sidebar / dark surfaces + body text on white */
+  --color-ink-2: #0e2c3b;      /* hover on dark */
+  --color-ink-3: #16394a;
+  --color-canvas: #f3f6f7;     /* page background */
+  --color-line: #bfc9cf;       /* borders */
+  --color-muted: #485b65;      /* secondary text (AA on white) */
+  --color-accent: #007c99;     /* accessible teal (AA on white): links, icons, focus rings */
+  --color-accent-hover: #00647a;
+  --color-accent-soft: #e3fafd;
+  --color-accent-bright: #00e5fa; /* electric cyan: on dark backgrounds only */
+  --color-lime: #00e5fa;       /* electric cyan: primary buttons (paired with navy text) */
+  --color-lime-hover: #00c8e0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Visible focus ring everywhere (keyboard users). */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+dialog::backdrop {
+  background: rgb(5 28 41 / 0.55);
+}
+
+/* Hide scrollbars on the mobile tab strips but keep them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e3eaed 25%, #f4f7f8 50%, #e3eaed 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
