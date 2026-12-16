@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-3. Open http://localhost:3000.
+3. Open https://website-audit-qa-tracker.netlify.app
 
 The app starts with fictional sample data (5 developers, 3 websites, 12 issues). Changes survive page refreshes but reset when `npm run dev` restarts. That stays true until Supabase is connected.
 
